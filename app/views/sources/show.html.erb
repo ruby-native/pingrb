@@ -18,8 +18,9 @@
     <%= link_to "~/sources", sources_path, class: "hover:text-neutral-900" %>/<% if @source.project %><%= link_to @source.project.name.parameterize, @source.project, class: "hover:text-neutral-900" %><% else %>default<% end %>
   <% end %>
 
-  <% needs_setup = (@source.parser.requires_signing_secret? && @source.signing_secret.blank?) || @notifications.none? %>
-  <details class="group -mx-4 bg-neutral-50 px-5 py-4 sm:mx-0 sm:rounded-sm"<%= " open" if needs_setup %>>
+  <%# ?setup=open forces the section open, for capturing App Store screenshots %>
+  <% setup_open = params[:setup] == "open" || (@source.parser.requires_signing_secret? && @source.signing_secret.blank?) || @notifications.none? %>
+  <details class="group -mx-4 bg-neutral-50 px-5 py-4 sm:mx-0 sm:rounded-sm"<%= " open" if setup_open %>>
     <summary class="flex cursor-pointer items-center justify-between list-none [&::-webkit-details-marker]:hidden">
       <span class="text-xs tracking-wide text-neutral-500 uppercase">setup</span>
       <span class="text-xs text-neutral-400 group-open:hidden">show</span>
