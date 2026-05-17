@@ -53,7 +53,7 @@ Ruby Native handles push taps based on the payload's `data`. Pass via `ActionPus
 
 When both are present, `url` wins. Malformed URLs are dropped silently.
 
-`WebhooksController#deliver_push` currently passes only `path: source_path(source)`. Can be extended to pass `url:` for parsers whose Notifications include actionable external links (Stripe dashboard, Cal.com booking page, etc.).
+`WebhooksController#deliver_push` passes both `path: source_path(source)` and `url: notification.url`. Since `url` wins when present, a tap opens the parser's external link (Stripe dashboard, GitHub issue, Cal.com booking) in the in-app browser; notifications with no `url` (e.g. Hatchbox) fall back to the in-app source page.
 
 ## Deploy + Hatchbox gotcha
 
