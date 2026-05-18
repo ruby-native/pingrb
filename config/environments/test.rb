@@ -53,4 +53,10 @@ Rails.application.configure do
 
   # Encrypt plaintext attribute values in fixtures so encrypted columns load correctly.
   config.active_record.encryption.encrypt_fixtures = true
+
+  # Static encryption keys so the test suite never depends on the master key.
+  # CI does not have RAILS_MASTER_KEY, so it can't read credentials.yml.enc.
+  config.active_record.encryption.primary_key = "test_primary_key_do_not_use_in_prod"
+  config.active_record.encryption.deterministic_key = "test_deterministic_key_do_not_use_prod"
+  config.active_record.encryption.key_derivation_salt = "test_key_derivation_salt_do_not_use_prod"
 end
