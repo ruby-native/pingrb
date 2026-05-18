@@ -1,6 +1,6 @@
 <%= native_navbar_tag "~/sources" do |navbar| %>
-  <% navbar.button icon: "gearshape", href: account_path, position: :leading %>
-  <% navbar.button icon: "plus", href: new_source_path, position: :trailing %>
+  <% navbar.button icons: { ios: "gearshape", android: "settings" }, href: account_path, position: :leading %>
+  <% navbar.button icons: { ios: "plus", android: "add" }, href: new_source_path, position: :trailing %>
 <% end %>
 
 <main class="mx-auto w-full max-w-3xl px-4 py-6 text-sm sm:px-6 sm:py-8">

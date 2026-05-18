@@ -11,9 +11,15 @@ tabs:
   - title: sources
     path: /sources
     icon: list.bullet
+    icons:
+      ios: list.bullet
+      android: format_list_bulleted
   - title: devices
     path: /devices
     icon: iphone
+    icons:
+      ios: phone
+      android: smartphone
 
 ruby_native:
   app_id: app_4ntttyoq

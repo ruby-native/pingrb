@@ -1,7 +1,7 @@
 <%= turbo_stream_from @source %>
 
 <%= native_navbar_tag @source.name do |navbar| %>
-  <% navbar.button icon: "ellipsis", position: :trailing do |menu| %>
+  <% navbar.button icons: { ios: "ellipsis", android: "more_vert" }, position: :trailing do |menu| %>
     <% menu.item "Edit", click: "[data-edit-button]" %>
     <% if @source.parser.auto_generate_signing_secret? %>
       <% menu.item "Regenerate secret", click: "[data-regenerate-secret-button]" %>

@@ -1,6 +1,6 @@
 <%= native_navbar_tag "~/projects/#{@project.name.parameterize}" do |navbar| %>
   <% navbar.button icon: "chevron.left", href: sources_path, position: :leading %>
-  <% navbar.button icon: "ellipsis", position: :trailing do |menu| %>
+  <% navbar.button icons: { ios: "ellipsis", android: "more_vert" }, position: :trailing do |menu| %>
     <% menu.item "Edit", click: "[data-edit-button]" %>
     <% menu.item "Remove project", click: "[data-remove-button]" %>
   <% end %>
