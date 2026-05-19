@@ -1,0 +1,41 @@
+<% content_for :title, "pingrb — delete your account" %>
+<% content_for :description, "How to delete your pingrb account and what data is removed." %>
+
+<main class="mx-auto w-full max-w-3xl grow px-4 py-12 text-sm sm:px-6 sm:py-20">
+  <section>
+    <p class="text-xs tracking-wide text-emerald-700 uppercase">account deletion</p>
+    <h1 class="mt-4 flex flex-wrap items-start gap-x-3 gap-y-1 text-2xl text-balance text-neutral-900 sm:text-3xl">
+      <span class="-translate-y-px text-emerald-700">❯</span>
+      <span>Delete your account.</span>
+    </h1>
+  </section>
+
+  <section class="mt-12 space-y-3 text-base text-neutral-700 text-pretty">
+    <p>pingrb is built and operated by <%= link_to "Joe Masilotti", "https://masilotti.com", class: "text-emerald-700 hover:underline" %>. You can delete your pingrb account, and everything stored with it, at any time. Here is how.</p>
+  </section>
+
+  <section class="mt-12">
+    <p class="text-xs tracking-wide text-emerald-700 uppercase">how to delete your account</p>
+    <ol role="list" class="mt-4 space-y-2 text-base text-neutral-700 text-pretty">
+      <li>1. Sign in at <%= link_to "pingrb.com", root_url, class: "text-emerald-700 hover:underline" %>.</li>
+      <li>2. Open the <%= link_to "account", account_path, class: "text-emerald-700 hover:underline" %> page.</li>
+      <li>3. Tap <strong class="text-neutral-900">[ delete account ]</strong> and confirm.</li>
+    </ol>
+    <p class="mt-4 text-base text-neutral-700 text-pretty">Your account is removed immediately. If you cannot sign in, email <%= mail_to "joe@masilotti.com", class: "text-emerald-700 hover:underline" %> and I will delete it for you.</p>
+  </section>
+
+  <section class="mt-12">
+    <p class="text-xs tracking-wide text-emerald-700 uppercase">what gets deleted</p>
+    <p class="mt-4 text-base text-neutral-700 text-pretty">Deleting your account permanently removes everything pingrb has stored for you:</p>
+    <ul role="list" class="mt-4 space-y-2 text-base text-neutral-700 text-pretty">
+      <li>Your email address and password.</li>
+      <li>Every source you created, including its webhook tokens and signing secrets.</li>
+      <li>Every notification you received, including the raw webhook payloads.</li>
+      <li>The push device tokens registered to your phones.</li>
+    </ul>
+    <p class="mt-4 text-base text-neutral-700 text-pretty">Nothing is kept after deletion and there is no additional retention period. The action is immediate and cannot be undone.</p>
+  </section>
+
+</main>
+
+<%= render "shared/footer" %>

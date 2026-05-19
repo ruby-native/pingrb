@@ -1,5 +1,10 @@
 class AccountsController < ApplicationController
+  allow_unauthenticated_access only: :delete
+
   def show
+  end
+
+  def delete
   end
 
   def destroy

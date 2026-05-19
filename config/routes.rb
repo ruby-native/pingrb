@@ -15,7 +15,9 @@ Rails.application.routes.draw do
     member { post :test }
   end
   resource :registration, only: %i[new create]
-  resource :account, only: %i[show destroy]
+  resource :account, only: %i[show destroy] do
+    get :delete
+  end
 
   namespace :admin do
     resource :dashboard, only: :show
