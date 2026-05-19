@@ -5,3 +5,6 @@ shared:
     team_id: <%= Rails.application.credentials.dig(:action_push_native, :apns, :team_id) %>
     topic: <%= Rails.application.credentials.dig(:action_push_native, :apns, :topic) %>
     connect_to_development_server: <%= Rails.env.development? %>
+  google:
+    encryption_key: <%= Rails.application.credentials.dig(:action_push_native, :fcm, :encryption_key)&.dump %>
+    project_id: <%= Rails.application.credentials.dig(:action_push_native, :fcm, :project_id) %>
