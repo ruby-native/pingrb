@@ -8,7 +8,7 @@
       <span class="-translate-y-px text-emerald-700">❯</span>
       <span>Privacy policy.</span>
     </h1>
-    <p class="mt-5 text-xs text-neutral-500">Last updated: May 11, 2026.</p>
+    <p class="mt-5 text-xs text-neutral-500">Last updated: May 19, 2026.</p>
   </section>
 
   <section class="mt-12 space-y-3 text-base text-neutral-700 text-pretty">
@@ -19,7 +19,7 @@
     <p class="text-xs tracking-wide text-emerald-700 uppercase">what we collect</p>
     <ul role="list" class="mt-4 space-y-2 text-base text-neutral-700 text-pretty">
       <li>Your <strong class="text-neutral-900">email address</strong> and a hashed password, so you can sign in.</li>
-      <li><strong class="text-neutral-900">Push device tokens</strong> from your iPhone, so we can deliver pushes via Apple's APNs.</li>
+      <li><strong class="text-neutral-900">Push device tokens</strong> from your phone, so we can deliver push notifications to it.</li>
       <li>The <strong class="text-neutral-900">sources</strong> you create (name, parser type, optional signing secret, generated webhook token).</li>
       <li>The <strong class="text-neutral-900">notifications</strong> you receive: title, body, optional URL, timestamp, and the raw webhook payload from the source.</li>
     </ul>
@@ -30,7 +30,8 @@
     <p class="text-xs tracking-wide text-emerald-700 uppercase">third parties</p>
     <p class="mt-4 text-base text-neutral-700 text-pretty">pingrb sends data to a small number of third-party services that make the product work:</p>
     <ul role="list" class="mt-4 space-y-2 text-base text-neutral-700 text-pretty">
-      <li><strong class="text-neutral-900">Apple Push Notification service (APNs)</strong>: receives the push payload and your device token to deliver notifications to your phone.</li>
+      <li><strong class="text-neutral-900">Apple Push Notification service (APNs)</strong>: on iPhone, receives the push payload and your device token to deliver notifications to your device.</li>
+      <li><strong class="text-neutral-900">Firebase Cloud Messaging (FCM)</strong>: on Android, receives the push payload and your device token to deliver notifications to your device. Operated by Google.</li>
       <li><strong class="text-neutral-900">Postmark</strong>: sends transactional email (password resets).</li>
       <li><strong class="text-neutral-900">Fathom Analytics</strong>: anonymous, cookieless web analytics for the marketing site. No personal data is sent.</li>
       <li><strong class="text-neutral-900">Hatchbox / Hetzner</strong>: hosting infrastructure where the app and database run.</li>
