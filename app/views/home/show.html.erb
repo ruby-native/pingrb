@@ -11,7 +11,10 @@
 
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <%= link_to "[ ↓ ios ]", ios_app_url, class: "rounded-sm border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-sm whitespace-nowrap text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
-      <%= link_to "[ ↓ android ]", android_app_url, class: "rounded-sm border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-sm whitespace-nowrap text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
+      <span class="group relative inline-block">
+        <span aria-disabled="true" class="cursor-not-allowed rounded-sm border border-neutral-950/10 bg-neutral-50 px-3 py-2 text-sm whitespace-nowrap text-neutral-400">[ ↓ android ]</span>
+        <span role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-sm border border-neutral-950/10 bg-white px-2 py-1 text-xs whitespace-nowrap text-neutral-700 opacity-0 transition-opacity group-hover:opacity-100">coming soon</span>
+      </span>
     </div>
   </section>
 
