@@ -1,22 +1,29 @@
 # pingrb
 
-A tiny push notification app to stay on top of your indie business.
+A tiny push notification app to get alerts on anything.
 
-Pingrb turns webhook events from the dev tools you actually use (currently
-Stripe) into clean, semantic push notifications. Instead of "money moved,"
-it tells you "new subscription," "refund issued," "dispute opened."
+Pingrb turns webhook events into clean push notifications. Stripe paid, deploy failed, agent finished. Anything that can POST lands as a push on your phone.
 
-Live at [pingrb.com](https://pingrb.com).
+Live at [pingrb.com](https://pingrb.com). iOS app on the App Store. Android coming soon.
+
+## Sources
+
+Each source has its own webhook URL or CLI token. Parsers are self-describing: `WebhooksController` doesn't case-switch on parser type, each parser handles its own auth and parsing.
+
+- **Stripe** (HMAC): payments, subscriptions, refunds, disputes
+- **Cal.com** (HMAC): bookings, reschedules, cancellations
+- **GitHub** (HMAC): opened issues, new comments, failed workflow runs
+- **Hatchbox** (token-in-URL): failed deploys
+- **StatusCake** (token-in-URL): site down, recovered
+- **Custom** (token-in-URL): any `{title, body, url}` JSON payload
+- **CLI** (token-in-URL): a Go binary (`brew install ruby-native/tap/pingrb`) for agents and scripts
 
 ## How it works
 
 1. Sign up.
 2. Add a source.
-3. Paste the webhook URL into Stripe's destinations.
-4. Get pinged on every event you subscribed to, parsed into a one-liner.
-
-Stripe webhooks are HMAC-verified per source; pingrb stores each source's
-signing secret and rejects any unsigned or invalid request.
+3. Paste the webhook URL into the source's destination, or install the CLI.
+4. Get pinged on every event, parsed into a one-liner.
 
 ## Stack
 
@@ -25,6 +32,8 @@ signing secret and rejects any unsigned or invalid request.
 - Solid Queue / Solid Cache / Solid Cable
 - Hotwire (Turbo + Stimulus) with morph-refresh broadcasts
 - Tailwind CSS v4 (IBM Plex Mono throughout)
+- iOS and Android apps via Hotwire Native (`ruby_native`)
+- Push delivery via `action_push_native` to APNs and FCM
 - Postmark for mail
 
 ## Local development
@@ -32,38 +41,28 @@ signing secret and rejects any unsigned or invalid request.
 ```bash
 bin/setup        # bundle install + db setup + seed
 bin/dev          # Tailwind watcher + Rails server on :3010
-bin/rails test   # 50+ tests
+bin/rails test
 ```
 
-The dev seed creates a `user@example.com` / `password` account with two
-sources and a few notifications. The sign-in form auto-fills these in
-development.
+The dev seed creates a `user@example.com` / `password` account with sources and notifications. The sign-in form auto-fills these in development.
 
-For real webhook testing, use a Cloudflare quick tunnel:
-
-```bash
-cloudflared tunnel --url http://localhost:3010
-echo "https://your-tunnel.trycloudflare.com" > tmp/public_host
-```
-
-The `public_webhook_url` helper reads `tmp/public_host` so the source
-show page displays the public URL to paste into Stripe.
+For real webhook testing, the named Cloudflare tunnel at `pingrb.rubynative.com` points to `localhost:3010`. The `public_webhook_url` helper reads `tmp/public_host` so source pages display the public URL to paste into Stripe, Cal.com, etc.
 
 ## Adding a new source
 
-1. Add the parser type to `Source::PARSER_TYPES` in `app/models/source.rb`.
-2. Create a parser at `app/parsers/<name>_parser.rb` inheriting from `Parser`.
-3. Add setup + test partials at `app/views/sources/_setup_<name>.html.erb`
-   and `_test_<name>.html.erb`.
-4. Wire signature verification in `WebhooksController#verify_signature`
-   if the source signs requests.
-5. Tests at `test/parsers/<name>_parser_test.rb`.
+See `CLAUDE.md` for the full pattern. Short version:
+
+1. `app/parsers/<name>_parser.rb` inheriting from `Parser`
+2. Add to `Source::PARSER_TYPES` and (usually) `Source::CREATABLE_PARSER_TYPES`
+3. Setup and test partials at `app/views/sources/_setup_<name>.html.erb` and `_test_<name>.html.erb`
+4. Tests at `test/parsers/<name>_parser_test.rb`
+5. Seed fixtures at `db/seeds/webhooks/<name>/*.{json,txt}`
 
 ## Deploy
 
-Hatchbox-managed. Production config in `config/environments/production.rb`
-assumes SSL termination upstream, restricts hosts to `pingrb.com`, and
-uses Postmark for mail (token in encrypted credentials).
+Hatchbox auto-deploys `main` on push. Solid Queue must run inside Puma in production, gated on `SOLID_QUEUE_IN_PUMA=true`. Without that env var, push delivery jobs enqueue but never execute.
+
+The iOS app builds via `bundle exec ruby_native deploy`. The build pulls the latest `v*` tag from `ruby-native/native`, so iOS-side changes require tagging a release on the native repo.
 
 ## License
 
