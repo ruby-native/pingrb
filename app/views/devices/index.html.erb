@@ -31,7 +31,7 @@
   <% else %>
     <div class="-mx-4 border-t border-neutral-950/10 px-4 py-16 text-center sm:mx-0 sm:px-0 sm:py-20">
       <p class="text-xs tracking-wide text-neutral-500 uppercase">$ no devices registered</p>
-      <p class="mx-auto mt-3 max-w-[40ch] text-sm text-neutral-600 text-pretty">Open the pingrb iOS app and sign in. Your device will appear here automatically.</p>
+      <p class="mx-auto mt-3 max-w-[40ch] text-sm text-neutral-600 text-pretty">Open the pingrb app on <%= link_to "iOS", ios_app_url, class: "text-emerald-700 hover:underline" %> or <%= link_to "Android", android_app_url, class: "text-emerald-700 hover:underline" %> and sign in. Your device will appear here automatically.</p>
     </div>
   <% end %>
 </main>

@@ -3,16 +3,15 @@
 
 <main class="mx-auto w-full max-w-3xl grow px-4 py-12 text-sm sm:px-6 sm:py-20">
   <section>
-    <p class="text-xs tracking-wide text-emerald-700 uppercase">alpha</p>
-    <h1 class="mt-4 flex flex-wrap items-start gap-x-3 gap-y-1 text-2xl text-balance text-neutral-900 sm:text-3xl">
+    <h1 class="flex flex-wrap items-start gap-x-3 gap-y-1 text-2xl text-balance text-neutral-900 sm:text-3xl">
       <span class="-translate-y-px text-emerald-700">❯</span>
       <span>A tiny push notification app to get alerts on anything.</span>
     </h1>
     <p class="mt-5 max-w-[60ch] text-base text-neutral-600 text-pretty">Stripe paid, deploy failed, agent finished. Anything that can POST lands as a push on your phone.</p>
 
     <div class="mt-8 flex flex-wrap items-center gap-3">
-      <%= link_to "[ + get started ]", new_registration_path, class: "rounded-sm border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-sm whitespace-nowrap text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
-      <%= link_to "sign in", new_session_path, class: "text-xs text-neutral-500 hover:text-neutral-900" %>
+      <%= link_to "[ ↓ ios ]", ios_app_url, class: "rounded-sm border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-sm whitespace-nowrap text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
+      <%= link_to "[ ↓ android ]", android_app_url, class: "rounded-sm border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-sm whitespace-nowrap text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
     </div>
   </section>
 

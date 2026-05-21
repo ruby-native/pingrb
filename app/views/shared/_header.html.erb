@@ -12,6 +12,7 @@
         <% end %>
         <%= link_to "account", account_path, class: "hover:text-neutral-900" %>
       <% else %>
+        <%= link_to "sign up", new_registration_path, class: "hover:text-neutral-900" %>
         <%= link_to "sign in", new_session_path, class: "hover:text-neutral-900" %>
       <% end %>
     </div>
