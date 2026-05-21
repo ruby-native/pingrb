@@ -28,7 +28,7 @@ Rails.application.routes.draw do
   root "home#show"
 
   direct(:ios_app) { "https://apps.apple.com/app/id6768401822" }
-  direct(:android_app) { "https://play.google.com/store/apps/details?id=com.masilotti.pingrb" }
+  direct(:android_app) { "https://play.google.com/store/apps/details?id=com.pingrb.rubynative" }
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
