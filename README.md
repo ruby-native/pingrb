@@ -2,7 +2,7 @@
 
 A tiny push notification app to get alerts on anything.
 
-Pingrb turns webhook events into clean push notifications. Stripe paid, deploy failed, agent finished. Anything that can POST lands as a push on your phone.
+pingrb turns webhook events into clean push notifications. Stripe paid, deploy failed, agent finished. Anything that can POST lands as a push on your phone.
 
 Live at [pingrb.com](https://pingrb.com). iOS app on the App Store. Android coming soon.
 
