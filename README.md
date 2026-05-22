@@ -6,6 +6,8 @@ Pingrb turns webhook events into clean push notifications. Stripe paid, deploy f
 
 Live at [pingrb.com](https://pingrb.com). iOS app on the App Store. Android coming soon.
 
+Built with [Ruby Native](https://rubynative.com). One Rails app, both platforms, no Xcode.
+
 ## Sources
 
 Each source has its own webhook URL or CLI token. Parsers are self-describing: `WebhooksController` doesn't case-switch on parser type, each parser handles its own auth and parsing.
@@ -32,7 +34,7 @@ Each source has its own webhook URL or CLI token. Parsers are self-describing: `
 - Solid Queue / Solid Cache / Solid Cable
 - Hotwire (Turbo + Stimulus) with morph-refresh broadcasts
 - Tailwind CSS v4 (IBM Plex Mono throughout)
-- iOS and Android apps via Hotwire Native (`ruby_native`)
+- iOS and Android apps via [Ruby Native](https://rubynative.com) (`ruby_native` gem)
 - Push delivery via `action_push_native` to APNs and FCM
 - Postmark for mail
 
