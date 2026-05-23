@@ -10,7 +10,7 @@
     <span class="text-emerald-700 tabular-nums">02</span>
     <div class="min-w-0">
       <p class="text-neutral-900">Send a payload with the fields you want shown.</p>
-      <p class="mt-1 text-xs text-neutral-500"><code class="text-neutral-700">title</code> and <code class="text-neutral-700">body</code> appear in the push. <code class="text-neutral-700">url</code> is optional and becomes the "open" link.</p>
+      <p class="mt-1 text-sm text-neutral-500 sm:text-xs"><code class="text-neutral-700">title</code> and <code class="text-neutral-700">body</code> appear in the push. <code class="text-neutral-700">url</code> is optional and becomes the "open" link.</p>
       <%= render "webhook_url_field", url: custom_curl_example(source) %>
     </div>
   </li>
@@ -18,7 +18,7 @@
     <span class="text-emerald-700 tabular-nums">03</span>
     <div>
       <p class="text-neutral-900">That's it.</p>
-      <p class="mt-1 text-xs text-neutral-500">No signature, no shared secret. The token in the URL is the only auth, so don't share the URL. Rotate it below if it ever leaks.</p>
+      <p class="mt-1 text-sm text-neutral-500 sm:text-xs">No signature, no shared secret. The token in the URL is the only auth, so don't share the URL. Rotate it below if it ever leaks.</p>
     </div>
   </li>
 </ol>

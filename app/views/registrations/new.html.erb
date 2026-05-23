@@ -1,6 +1,6 @@
 <%= native_form_tag %>
 
-<main class="mx-auto flex w-full max-w-xs flex-col px-4 pt-[15vh] pb-8 text-sm sm:px-6 sm:pb-10">
+<main class="mx-auto flex w-full max-w-xs flex-col px-4 pt-[15vh] pb-8 sm:px-6 sm:pb-10">
   <p class="text-base text-emerald-700">
     <span class="text-neutral-500">$</span> pingrb
   </p>
@@ -8,9 +8,9 @@
 
   <%= form_with model: @user, url: registration_path, class: "mt-4 space-y-4" do |form| %>
     <% if @user.errors.any? %>
-      <div class="border-l-2 border-red-700 bg-red-50 px-3 py-2 text-xs text-red-900">
-        <span class="text-red-700">[err]</span>
-        <ul role="list" class="mt-1 list-disc pl-5">
+      <div class="border-l-2 border-red-700 bg-red-50 px-3 py-2.5 text-sm text-red-900">
+        <span class="text-xs text-red-700">[err]</span>
+        <ul role="list" class="mt-1 list-disc pl-5 text-xs">
           <% @user.errors.full_messages.each do |msg| %>
             <li><%= msg %></li>
           <% end %>
@@ -20,20 +20,20 @@
 
     <div>
       <%= form.label :email_address, "email", class: "sr-only" %>
-      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email", placeholder: "email", class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 max-sm:text-base focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email", inputmode: "email", enterkeyhint: "next", autocapitalize: "none", autocorrect: "off", spellcheck: "false", placeholder: "email", class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3 py-3 text-base text-neutral-900 placeholder:text-neutral-400 sm:py-2 sm:text-sm focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
     </div>
     <div>
       <%= form.label :password, "password", class: "sr-only" %>
-      <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "password", maxlength: 72, class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 max-sm:text-base focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
+      <%= form.password_field :password, required: true, autocomplete: "new-password", enterkeyhint: "next", autocapitalize: "none", autocorrect: "off", spellcheck: "false", placeholder: "password", maxlength: 72, class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3 py-3 text-base text-neutral-900 placeholder:text-neutral-400 sm:py-2 sm:text-sm focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
     </div>
     <div>
       <%= form.label :password_confirmation, "confirm password", class: "sr-only" %>
-      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "confirm password", maxlength: 72, class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 max-sm:text-base focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", enterkeyhint: "go", autocapitalize: "none", autocorrect: "off", spellcheck: "false", placeholder: "confirm password", maxlength: 72, class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3 py-3 text-base text-neutral-900 placeholder:text-neutral-400 sm:py-2 sm:text-sm focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
     </div>
-    <%= form.submit "[ sign up ]", class: "w-full rounded-sm border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-sm text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
+    <%= form.submit "[ sign up ]", class: "press w-full rounded-sm border border-emerald-700/30 bg-emerald-50 px-3 py-3 text-base text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 sm:py-2 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
   <% end %>
 
   <div class="mt-6 text-right text-xs text-neutral-500">
-    <%= link_to "← have an account? sign in", new_session_path, class: "hover:text-neutral-900" %>
+    <%= link_to "← have an account? sign in", new_session_path, class: "py-1 hover:text-neutral-900" %>
   </div>
 </main>

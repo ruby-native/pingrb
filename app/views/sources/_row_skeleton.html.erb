@@ -1,0 +1,13 @@
+<% rows = local_assigns[:rows] || 3 %>
+<ul role="list" class="divide-y divide-neutral-950/10 border-b border-neutral-950/10" aria-hidden="true">
+  <% rows.times do |i| %>
+    <li class="flex items-center gap-4 px-4 py-3.5">
+      <div class="min-w-0 flex-1 space-y-2">
+        <div class="h-3 rounded-xs bg-neutral-950/5 animate-pulse" style="width: <%= [60, 75, 50, 70, 65].sample %>%"></div>
+        <div class="h-2 w-16 rounded-xs bg-neutral-950/5 animate-pulse"></div>
+      </div>
+      <span class="text-neutral-300 tabular-nums">····</span>
+      <span class="text-neutral-300">›</span>
+    </li>
+  <% end %>
+</ul>
