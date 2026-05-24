@@ -13,97 +13,91 @@
   <% end %>
 <% end %>
 
-<main class="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-  <%= render "shared/page_header", title: @source.name do %>
-    <%= link_to "~/sources", sources_path, class: "hover:text-neutral-900" %>/<% if @source.project %><%= link_to @source.project.name.parameterize, @source.project, class: "hover:text-neutral-900" %><% else %>default<% end %>
-  <% end %>
+<main class="mx-auto w-full max-w-3xl pb-10">
+    <%= render "shared/page_header", title: @source.name do %>
+      <%= link_to "~/sources", sources_path, class: "hover:text-neutral-900" %>/<% if @source.project %><%= link_to @source.project.name.parameterize, @source.project, class: "hover:text-neutral-900" %><% else %>default<% end %>
+    <% end %>
 
-  <%# ?setup=open forces the section open, for capturing App Store screenshots %>
-  <% setup_open = params[:setup] == "open" || (@source.parser.requires_signing_secret? && @source.signing_secret.blank?) || @notifications.none? %>
-  <details class="group -mx-4 sm:mx-0"<%= " open" if setup_open %>>
-    <summary class="row-press flex cursor-pointer items-center justify-between border-y border-neutral-950/10 px-4 py-3 list-none [&::-webkit-details-marker]:hidden">
-      <span class="text-sm text-neutral-500 sm:text-xs">
-        <span class="text-neutral-400">$</span> setup
-        <% if @source.parser.requires_signing_secret? && @source.signing_secret.blank? %>
-          <span class="ml-2 text-xs tracking-wide text-red-700 uppercase">incomplete</span>
-        <% end %>
-      </span>
-      <span aria-hidden="true" class="text-neutral-400 transition-transform duration-200 group-open:rotate-90">›</span>
-    </summary>
-    <div class="reveal">
-      <div class="border-b border-neutral-950/10 bg-neutral-50 px-5 pt-5 pb-5">
-        <%= render "setup_#{@source.parser_type}", source: @source %>
-        <div class="mt-8 border-t border-neutral-950/10 pt-5">
-          <p class="text-xs tracking-wide text-neutral-500 uppercase">test</p>
-          <div class="mt-4">
-            <%= render "test_#{@source.parser_type}", source: @source %>
+    <%# ?setup=open forces the section open, for capturing App Store screenshots %>
+    <% setup_open = params[:setup] == "open" || (@source.parser.requires_signing_secret? && @source.signing_secret.blank?) || @notifications.none? %>
+    <details class="group border-y border-neutral-950/10 bg-white sm:rounded-sm sm:border"<%= " open" if setup_open %>>
+      <summary class="row-press flex cursor-pointer items-center justify-between px-4 py-3.5 list-none sm:px-6 [&::-webkit-details-marker]:hidden">
+        <span class="flex items-baseline gap-2 text-eyebrow tracking-eyebrow text-neutral-500 uppercase">
+          <span>setup</span>
+          <% if @source.parser.requires_signing_secret? && @source.signing_secret.blank? %>
+            <span class="tracking-badge text-red-700">incomplete</span>
+          <% end %>
+        </span>
+        <span aria-hidden="true" class="text-neutral-400 transition-transform duration-200 group-open:rotate-90">›</span>
+      </summary>
+      <div class="reveal">
+        <div class="border-t border-neutral-950/10 px-5 pt-5 pb-6 sm:px-6">
+          <%= render "setup_#{@source.parser_type}", source: @source %>
+          <div class="mt-8 border-t border-neutral-950/10 pt-5">
+            <p class="text-eyebrow tracking-eyebrow text-neutral-500 uppercase">test</p>
+            <div class="mt-4">
+              <%= render "test_#{@source.parser_type}", source: @source %>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </details>
+    </details>
 
-  <section class="mt-6">
-    <p class="px-1 text-xs tracking-wide text-neutral-500 uppercase tabular-nums">tail -f · <%= @notifications.count.to_s.rjust(4, "0") %></p>
-    <% if @notifications.any? %>
-      <% grouped = @notifications.group_by { |n| n.received_at.to_date } %>
-      <div class="mt-3 -mx-4 sm:mx-0">
-        <% grouped.each do |date, items| %>
-          <div class="border-y border-neutral-950/10 px-4 py-1.5 text-xs tracking-wide text-neutral-500 uppercase tabular-nums">
-            <%= date == Date.current ? "today" : (date == Date.yesterday ? "yesterday" : date.strftime("%a · %b %-d")) %>
-          </div>
-          <ul role="list" class="divide-y divide-neutral-950/5">
-            <% items.each do |n| %>
-              <% inner_classes = "grid grid-cols-[auto_1fr] items-baseline gap-x-3 px-4 py-2.5" %>
-              <li>
-                <% if n.url.present? %>
-                  <%= link_to n.url, target: "_blank", rel: "noopener", class: "row-press #{inner_classes}" do %>
-                    <time datetime="<%= n.received_at.iso8601 %>" class="text-xs text-neutral-400 tabular-nums"><%= n.received_at.strftime("%H:%M") %></time>
-                    <div class="min-w-0">
-                      <p class="truncate text-neutral-900"><%= n.title %><% if n.url.present? %><span aria-hidden="true" class="ml-1.5 text-emerald-700">↗</span><% end %></p>
-                      <% if n.body.present? %>
-                        <p class="mt-0.5 truncate text-sm text-neutral-500 sm:text-xs"><%= n.body %></p>
-                      <% end %>
+    <section class="mt-8">
+      <p class="px-4 text-eyebrow tracking-eyebrow text-neutral-500 uppercase tabular-nums sm:px-6">recent · <%= @notifications.count.to_s.rjust(4, "0") %></p>
+      <% if @notifications.any? %>
+        <% grouped = @notifications.group_by { |n| n.received_at.to_date } %>
+        <div class="mt-2 border-y border-neutral-950/10 bg-white sm:rounded-sm sm:border">
+          <% grouped.each_with_index do |(date, items), idx| %>
+            <div class="border-neutral-950/10 px-4 py-1.5 text-eyebrow tracking-badge text-neutral-500 uppercase tabular-nums sm:px-6<%= " border-t" if idx > 0 %>">
+              <%= date == Date.current ? "today" : (date == Date.yesterday ? "yesterday" : date.strftime("%a · %b %-d")) %>
+            </div>
+            <ul role="list" class="divide-y divide-neutral-950/5 border-t border-neutral-950/10">
+              <% items.each do |n| %>
+                <% inner_classes = "grid grid-cols-[auto_1fr] items-baseline gap-x-3 px-4 py-2.5 sm:px-6" %>
+                <li>
+                  <% if n.url.present? %>
+                    <%= link_to n.url, target: "_blank", rel: "noopener", class: "row-press #{inner_classes}" do %>
+                      <time datetime="<%= n.received_at.iso8601 %>" class="text-xs text-neutral-400 tabular-nums"><%= n.received_at.strftime("%H:%M") %></time>
+                      <div class="min-w-0">
+                        <p class="truncate text-app-row text-neutral-900"><%= n.title %><span aria-hidden="true" class="ml-1.5 text-emerald-700">↗</span></p>
+                        <% if n.body.present? %>
+                          <p class="mt-0.5 truncate text-xs text-neutral-500"><%= n.body %></p>
+                        <% end %>
+                      </div>
+                    <% end %>
+                  <% else %>
+                    <div class="<%= inner_classes %>">
+                      <time datetime="<%= n.received_at.iso8601 %>" class="text-xs text-neutral-400 tabular-nums"><%= n.received_at.strftime("%H:%M") %></time>
+                      <div class="min-w-0">
+                        <p class="truncate text-app-row text-neutral-900"><%= n.title %></p>
+                        <% if n.body.present? %>
+                          <p class="mt-0.5 truncate text-xs text-neutral-500"><%= n.body %></p>
+                        <% end %>
+                      </div>
                     </div>
                   <% end %>
-                <% else %>
-                  <div class="<%= inner_classes %>">
-                    <time datetime="<%= n.received_at.iso8601 %>" class="text-xs text-neutral-400 tabular-nums"><%= n.received_at.strftime("%H:%M") %></time>
-                    <div class="min-w-0">
-                      <p class="truncate text-neutral-900"><%= n.title %></p>
-                      <% if n.body.present? %>
-                        <p class="mt-0.5 truncate text-sm text-neutral-500 sm:text-xs"><%= n.body %></p>
-                      <% end %>
-                    </div>
-                  </div>
-                <% end %>
-              </li>
-            <% end %>
-          </ul>
-        <% end %>
-      </div>
-    <% else %>
-      <div class="py-8">
-        <pre class="mx-auto w-fit text-xs leading-tight text-neutral-400 select-none sm:text-sm" aria-hidden="true">
-   ___________________
-  &lt; tail -f waiting...&gt;
-   -------------------
-          \   ❯
-           \ [_]
-</pre>
-        <p class="mx-auto mt-4 max-w-[36ch] text-center text-pretty text-neutral-500">trigger one from <%= @source.parser_type.titleize %> and watch it land here</p>
-      </div>
-    <% end %>
-  </section>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="mt-2 border-y border-neutral-950/10 bg-white px-4 py-12 text-center sm:rounded-sm sm:border sm:px-6 sm:py-14">
+          <span class="mx-auto grid h-12 w-12 place-items-center rounded-sm bg-emerald-700/10 text-2xl text-emerald-700">❯</span>
+          <p class="mx-auto mt-4 max-w-[40ch] text-pretty text-neutral-600">No notifications yet. Trigger one from <%= @source.parser_type.titleize %> and watch it land here.</p>
+        </div>
+      <% end %>
+    </section>
 
-  <section class="native-hidden mt-8 flex flex-wrap items-center justify-end gap-2">
-    <%= link_to "[ edit ]", edit_source_path(@source), data: { edit_button: "" }, class: "press rounded-sm border border-neutral-950/15 px-3 py-2 text-sm whitespace-nowrap text-neutral-700 hover:border-neutral-700 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
-    <% if @source.parser.auto_generate_signing_secret? %>
-      <%= button_to "[ regenerate secret ]", regenerate_signing_secret_source_path(@source), method: :post, data: { turbo_confirm: "Regenerate the signing secret? The old secret stops working immediately and must be updated in #{@source.parser_type.titleize}.", regenerate_secret_button: "" }, class: "press rounded-sm border border-neutral-950/15 px-3 py-2 text-sm whitespace-nowrap text-neutral-700 hover:border-neutral-700 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700", form: { class: "contents" } %>
-    <% end %>
-    <% unless @source.parser.requires_signing_secret? %>
-      <%= button_to "[ rotate URL ]", rotate_source_path(@source), method: :post, data: { turbo_confirm: "Rotate the webhook URL? The old URL stops working immediately.", rotate_button: "" }, class: "press rounded-sm border border-neutral-950/15 px-3 py-2 text-sm whitespace-nowrap text-neutral-700 hover:border-neutral-700 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700", form: { class: "contents" } %>
-    <% end %>
-    <%= button_to "[ remove source ]", @source, method: :delete, data: { turbo_confirm: "Remove #{@source.name}? This cannot be undone.", remove_button: "" }, class: "press rounded-sm border border-red-700/30 px-3 py-2 text-sm whitespace-nowrap text-red-700 hover:border-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700", form: { class: "contents" } %>
+    <section class="native-hidden mt-8 flex flex-wrap items-center justify-end gap-2 px-4 sm:px-6">
+      <%= link_to "edit", edit_source_path(@source), data: { edit_button: "" }, class: "press rounded-sm border border-neutral-950/15 bg-white px-3.5 py-2 text-sm lowercase whitespace-nowrap text-neutral-700 hover:border-neutral-700 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
+      <% if @source.parser.auto_generate_signing_secret? %>
+        <%= button_to "regenerate secret", regenerate_signing_secret_source_path(@source), method: :post, data: { turbo_confirm: "Regenerate the signing secret? The old secret stops working immediately and must be updated in #{@source.parser_type.titleize}.", regenerate_secret_button: "" }, class: "press rounded-sm border border-neutral-950/15 bg-white px-3.5 py-2 text-sm lowercase whitespace-nowrap text-neutral-700 hover:border-neutral-700 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700", form: { class: "contents" } %>
+      <% end %>
+      <% unless @source.parser.requires_signing_secret? %>
+        <%= button_to "rotate url", rotate_source_path(@source), method: :post, data: { turbo_confirm: "Rotate the webhook URL? The old URL stops working immediately.", rotate_button: "" }, class: "press rounded-sm border border-neutral-950/15 bg-white px-3.5 py-2 text-sm lowercase whitespace-nowrap text-neutral-700 hover:border-neutral-700 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700", form: { class: "contents" } %>
+      <% end %>
+      <%= button_to "remove source", @source, method: :delete, data: { turbo_confirm: "Remove #{@source.name}? This cannot be undone.", remove_button: "" }, class: "press rounded-sm border border-red-700/30 bg-white px-3.5 py-2 text-sm lowercase whitespace-nowrap text-red-700 hover:border-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700", form: { class: "contents" } %>
   </section>
 </main>

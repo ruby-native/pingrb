@@ -5,7 +5,7 @@ app:
 
 appearance:
   tint_color: "#047857"
-  background_color: "#FFFFFF"
+  background_color: "#F5F5F5"
 
 tabs:
   - title: sources

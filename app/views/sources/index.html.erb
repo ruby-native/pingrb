@@ -3,49 +3,67 @@
   <% navbar.button icons: { ios: "plus", android: "add" }, href: new_source_path, position: :trailing %>
 <% end %>
 
-<main class="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-  <%= render "shared/page_header",
-    title: "ls --notifications",
-    action: link_to("[ + new source ]", new_source_path, class: "press shrink-0 rounded-sm border border-emerald-700/30 px-3 py-2 text-sm whitespace-nowrap text-emerald-700 hover:border-emerald-700 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700") do %>
-    <%= link_to "~", root_path, class: "hover:text-neutral-900" %>/sources
-  <% end %>
-
+<main class="mx-auto w-full max-w-3xl pb-10">
+  <header class="native-hidden px-4 pt-7 pb-5 sm:px-6 lg:pt-10">
+    <p class="text-eyebrow tracking-eyebrow text-neutral-500 uppercase">~/sources</p>
+    <div class="mt-1 flex items-end justify-between gap-3">
+      <h1 class="flex items-baseline gap-2 text-3xl text-neutral-900 lowercase sm:text-2xl">
+        <span class="text-emerald-700">❯</span>
+        <span>sources</span>
+      </h1>
+      <%= link_to new_source_path, class: "press grid h-10 w-10 place-items-center rounded-sm bg-emerald-700 text-white lg:hidden" do %>
+        <span class="text-xl leading-none">+</span>
+      <% end %>
+      <%= link_to "+ new source", new_source_path, class: "press hidden rounded-sm bg-emerald-700 px-3 py-2 text-sm lowercase text-white hover:bg-emerald-800 lg:inline-flex" %>
+    </div>
+  </header>
 
   <% if @sources.any? %>
-    <ul role="list" class="mt-4 -mx-4 space-y-6 sm:mx-0">
+    <div class="lg:columns-2 lg:gap-x-6 lg:px-6">
       <% @grouped_sources.each do |item| %>
-        <li>
-          <% if item[:project] %>
-            <%= link_to project_path(item[:project]), class: "row-press flex items-center justify-between border-b border-neutral-950/10 px-4 py-2 text-emerald-700 lowercase" do %>
-              <span><%= item[:group].parameterize %>/</span>
-              <span aria-hidden="true" class="text-neutral-400">›</span>
+        <div class="mt-5 lg:mt-0 lg:mb-6 lg:break-inside-avoid">
+          <div class="px-4 pb-1.5 sm:px-6 lg:px-0">
+            <% if item[:project] %>
+              <%= link_to project_path(item[:project]), class: "inline-flex items-center gap-1 text-eyebrow tracking-eyebrow text-emerald-700 uppercase" do %>
+                <span><%= item[:group].parameterize %></span>
+                <span aria-hidden="true">›</span>
+              <% end %>
+            <% else %>
+              <span class="text-eyebrow tracking-eyebrow text-neutral-500 uppercase">
+                <%= item[:group].parameterize %>
+              </span>
             <% end %>
-          <% else %>
-            <div class="border-b border-neutral-950/10 px-4 py-2 text-neutral-500 lowercase">
-              <%= item[:group].parameterize %>/
-            </div>
-          <% end %>
-          <ul role="list" class="divide-y divide-neutral-950/10 border-b border-neutral-950/10">
+          </div>
+          <ul role="list" class="divide-y divide-neutral-950/5 border-y border-neutral-950/10 bg-white lg:rounded-sm lg:border">
             <% item[:sources].each do |source| %>
-              <%= render "row", source: source %>
+              <% needs_setup = source.parser.requires_signing_secret? && source.signing_secret.blank? %>
+              <% count = @notification_counts[source.id] || 0 %>
+              <% dot_class = needs_setup ? "bg-red-600" : (count.zero? ? "bg-neutral-300" : "bg-emerald-600") %>
+              <li>
+                <%= link_to source_path(source), class: "row-press flex items-center gap-3.5 px-4 py-4 sm:px-6 lg:px-5" do %>
+                  <span class="block h-2 w-2 shrink-0 rounded-full <%= dot_class %>"></span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-app-row text-neutral-900"><%= source.name %></p>
+                    <p class="mt-0.5 truncate text-xs text-neutral-500 lowercase"><%= source.parser_type %></p>
+                  </div>
+                  <% if needs_setup %>
+                    <span class="shrink-0 text-[10px] tracking-badge text-red-700 uppercase">todo</span>
+                  <% else %>
+                    <span class="shrink-0 text-base tabular-nums <%= count.zero? ? 'text-neutral-400' : 'text-emerald-700' %>"><%= count %></span>
+                  <% end %>
+                  <span aria-hidden="true" class="-mr-1 text-neutral-300">›</span>
+                <% end %>
+              </li>
             <% end %>
           </ul>
-        </li>
+        </div>
       <% end %>
-    </ul>
+    </div>
   <% else %>
-    <div class="-mx-4 border-t border-neutral-950/10 px-4 py-12 sm:mx-0 sm:px-0 sm:py-16">
-      <pre class="mx-auto w-fit text-xs leading-tight text-neutral-400 select-none sm:text-sm" aria-hidden="true">
-   _____________________
-  &lt; no sources yet, hi! &gt;
-   ---------------------
-          \   ❯
-           \ [_]
-</pre>
-      <p class="mx-auto mt-6 max-w-[36ch] text-center text-pretty text-neutral-600">add your first source to start<br>receiving push notifications</p>
-      <div class="mt-6 text-center">
-        <%= link_to "[ + new source ]", new_source_path, class: "press inline-flex items-center rounded-sm border border-emerald-700/30 bg-emerald-50 px-4 py-3 text-sm whitespace-nowrap text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
-      </div>
+    <div class="mt-6 border-y border-neutral-950/10 bg-white px-4 py-12 text-center sm:px-6 sm:py-16 lg:mx-6 lg:rounded-sm lg:border">
+      <span class="mx-auto grid h-12 w-12 place-items-center rounded-sm bg-emerald-700/10 text-2xl text-emerald-700">❯</span>
+      <p class="mx-auto mt-4 max-w-[36ch] text-pretty text-neutral-600">No sources yet. Add one to start receiving pings.</p>
+      <%= link_to "+ new source", new_source_path, class: "press mt-5 inline-flex items-center rounded-sm bg-emerald-700 px-4 py-2.5 text-sm whitespace-nowrap text-white" %>
     </div>
   <% end %>
 </main>

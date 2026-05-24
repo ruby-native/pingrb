@@ -1,20 +1,27 @@
+<%= native_navbar_tag "new password" do |navbar| %>
+  <% navbar.submit_button title: "save" %>
+<% end %>
 <%= native_form_tag %>
 
-<main class="mx-auto flex w-full max-w-xs flex-col px-4 pt-[15vh] pb-8 sm:px-6 sm:pb-10">
-  <p class="text-base text-emerald-700">
-    <span class="text-neutral-500">$</span> pingrb
-  </p>
-  <h1 class="mt-6 text-xs tracking-wide text-neutral-500 uppercase">new password</h1>
+<main class="flex min-h-dvh flex-col md:items-center md:justify-center md:py-10">
+  <div class="md:w-full md:max-w-md md:overflow-hidden md:rounded-md md:border md:border-neutral-950/10 md:shadow-sm">
+    <div class="native-hidden px-5 pt-10 pb-6 text-center md:bg-emerald-700 md:px-8 md:pt-12 md:pb-10">
+      <span class="block text-3xl text-emerald-700 md:text-4xl md:text-white">❯</span>
+      <p class="mt-2 text-lg lowercase text-neutral-900 md:mt-3 md:text-xl md:text-white">pingrb</p>
+      <p class="mt-1 hidden text-xs md:block md:text-emerald-100/80">Choose a new password.</p>
+    </div>
 
-  <%= form_with url: password_path(params[:token]), method: :put, class: "mt-4 space-y-4" do |form| %>
-    <div>
-      <%= form.label :password, "new password", class: "sr-only" %>
-      <%= form.password_field :password, required: true, autocomplete: "new-password", enterkeyhint: "next", autocapitalize: "none", autocorrect: "off", spellcheck: "false", placeholder: "new password", maxlength: 72, class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3 py-3 text-base text-neutral-900 placeholder:text-neutral-400 sm:py-2 sm:text-sm focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
+    <div class="px-5 pb-10 md:bg-white md:px-8 md:py-8">
+      <div class="mx-auto w-full max-w-xs">
+        <h1 class="text-xs tracking-form text-neutral-500 uppercase">new password</h1>
+        <%= form_with url: password_path(params[:token]), method: :put, class: "mt-4 space-y-3" do |form| %>
+          <%= form.label :password, "new password", class: "sr-only" %>
+          <%= form.password_field :password, required: true, autocomplete: "new-password", enterkeyhint: "next", autocapitalize: "none", autocorrect: "off", spellcheck: "false", placeholder: "new password", maxlength: 72, class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3.5 py-3.5 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
+          <%= form.label :password_confirmation, "confirm password", class: "sr-only" %>
+          <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", enterkeyhint: "go", autocapitalize: "none", autocorrect: "off", spellcheck: "false", placeholder: "confirm password", maxlength: 72, class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3.5 py-3.5 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
+          <%= form.submit "save password", class: "native-hidden press mt-2 w-full rounded-sm bg-emerald-700 px-3.5 py-3.5 text-base lowercase text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
+        <% end %>
+      </div>
     </div>
-    <div>
-      <%= form.label :password_confirmation, "confirm password", class: "sr-only" %>
-      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", enterkeyhint: "go", autocapitalize: "none", autocorrect: "off", spellcheck: "false", placeholder: "confirm password", maxlength: 72, class: "block w-full rounded-sm border border-neutral-950/15 bg-white px-3 py-3 text-base text-neutral-900 placeholder:text-neutral-400 sm:py-2 sm:text-sm focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
-    </div>
-    <%= form.submit "save password", class: "press w-full rounded-sm border border-emerald-700/30 bg-emerald-50 px-3 py-3 text-base text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 sm:py-2 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
-  <% end %>
+  </div>
 </main>

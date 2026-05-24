@@ -6,6 +6,18 @@
   --font-sans: "IBM Plex Mono", ui-monospace, monospace;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
+  /* Section/breadcrumb/section-header micro-caps used across the app. */
+  --text-eyebrow: 0.6875rem; /* 11px */
+  /* Slightly-larger-than-sm body used in list row titles. Mobile-only;
+     the override below drops it to text-sm (14px) at md+ since the row
+     reads a touch heavy on a narrower desktop column. */
+  --text-app-row: 0.9375rem; /* 15px */
+
+  /* Tracking presets that pair with the type tokens above. */
+  --tracking-eyebrow: 0.2em;   /* page headers, section labels */
+  --tracking-form: 0.18em;     /* form input labels */
+  --tracking-badge: 0.15em;    /* small status pills (todo, live) */
+
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
   --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
@@ -16,8 +28,17 @@
     interpolate-size: allow-keywords;
   }
 
+  @media (min-width: 48rem) {
+    :root {
+      --text-app-row: 0.875rem; /* 14px (text-sm) on md+ */
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
+    /* Match body bg so iOS WKWebView's overscroll bounce reveals the
+       same neutral-100 instead of WebKit's default white. */
+    background-color: var(--color-neutral-100);
   }
 
   body {
@@ -30,6 +51,12 @@
   [type="button"]:not(:disabled),
   [type="reset"]:not(:disabled) {
     cursor: pointer;
+  }
+
+  /* In the native shell the web page header is hidden via .native-hidden,
+     so add a touch of top padding so content isn't flush to the navbar. */
+  [data-native-app] main {
+    padding-top: 1.25rem;
   }
 
   /* Native-feeling disclosure: animate <details> open/close.
@@ -79,53 +106,18 @@
     .row-press:active { transform: none; }
   }
 
-  /* Expand a small visual element to a 48px touch target on touch devices,
-     without changing its painted size. Apply to a parent with `position: relative`. */
-  .tap-area {
-    position: relative;
-  }
-  .tap-area::after {
-    content: "";
-    position: absolute;
-    inset: 50%;
-    width: max(100%, 3rem);
-    height: max(100%, 3rem);
-    translate: -50% -50%;
-  }
-  @media (pointer: fine) {
-    .tap-area::after { display: none; }
-  }
-
-  /* On-brand Turbo Drive progress bar.
-     Shown automatically during slow page navigations. */
-  .turbo-progress-bar {
-    height: 2px !important;
-    background: var(--color-emerald-700) !important;
-    box-shadow: 0 0 8px color-mix(in oklab, var(--color-emerald-700) 60%, transparent);
-  }
-
-  /* Hide scrollbars on horizontal-scroll containers without disabling scroll. */
-  .no-scrollbar {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Fade out the right edge of a horizontally-scrolling element so users
-     see there's more content. */
-  .fade-right {
-    -webkit-mask-image: linear-gradient(to right, black calc(100% - 2rem), transparent);
-    mask-image: linear-gradient(to right, black calc(100% - 2rem), transparent);
-  }
-
   /* Inside the Hotwire Native shell, disable text selection + long-press
-     callouts so taps feel like native gestures. Inputs still selectable. */
+     callouts so taps feel like native gestures. Inputs still selectable.
+     The explicit `a` rule is required because Safari does not always inherit
+     `-webkit-touch-callout` from ancestors. */
   [data-native-app] {
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
+  }
+  [data-native-app] a {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
   }
   [data-native-app] input,
   [data-native-app] textarea,

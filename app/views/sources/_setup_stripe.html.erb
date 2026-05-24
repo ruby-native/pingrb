@@ -36,7 +36,7 @@
       <p class="mt-1 text-sm text-neutral-500 sm:text-xs">Stripe shows it once after the endpoint is created. Format: <code class="text-neutral-700">whsec_...</code></p>
 
       <%= form_with model: source, class: "mt-4" do |form| %>
-        <%= form.label :signing_secret, "signing secret", class: "block text-xs tracking-wide text-neutral-500 uppercase" %>
+        <%= form.label :signing_secret, "signing secret", class: "block text-eyebrow tracking-form text-neutral-500 uppercase" %>
         <div class="mt-2 flex items-stretch gap-2">
           <%= form.password_field :signing_secret, value: source.signing_secret, placeholder: "whsec_...", enterkeyhint: "done", autocapitalize: "none", autocorrect: "off", spellcheck: "false", class: "min-w-0 flex-1 rounded-sm border border-neutral-950/15 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 max-sm:text-base focus:border-emerald-700 focus:outline-2 focus:-outline-offset-1 focus:outline-emerald-700" %>
           <%= form.submit (source.signing_secret.present? ? "update" : "save"), class: "press min-w-18 shrink-0 rounded-sm border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-sm whitespace-nowrap text-emerald-700 hover:border-emerald-700 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" %>
