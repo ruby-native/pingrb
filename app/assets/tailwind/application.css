@@ -5,9 +5,47 @@
 @theme {
   --font-sans: "IBM Plex Mono", ui-monospace, monospace;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Section/breadcrumb/section-header micro-caps used across the app. */
+  --text-eyebrow: 0.6875rem; /* 11px */
+  /* Slightly-larger-than-sm body used in list row titles. Mobile-only;
+     the override below drops it to text-sm (14px) at md+ since the row
+     reads a touch heavy on a narrower desktop column. */
+  --text-app-row: 0.9375rem; /* 15px */
+
+  /* Tracking presets that pair with the type tokens above. */
+  --tracking-eyebrow: 0.2em;   /* page headers, section labels */
+  --tracking-form: 0.18em;     /* form input labels */
+  --tracking-badge: 0.15em;    /* small status pills (todo, live) */
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
 }
 
 @layer base {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --text-app-row: 0.875rem; /* 14px (text-sm) on md+ */
+    }
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Match body bg so iOS WKWebView's overscroll bounce reveals the
+       same neutral-100 instead of WebKit's default white. */
+    background-color: var(--color-neutral-100);
+  }
+
+  body {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   button:not(:disabled),
   [type="submit"]:not(:disabled),
   [type="button"]:not(:disabled),
@@ -15,7 +53,89 @@
     cursor: pointer;
   }
 
+  /* In the native shell the web page header is hidden via .native-hidden,
+     so add a touch of top padding so content isn't flush to the navbar. */
   [data-native-app] main {
-    padding-top: 0.5rem;
+    padding-top: 1.25rem;
+  }
+
+  /* Native-feeling disclosure: animate <details> open/close.
+     Wrap the revealed content in <div class="reveal"> directly under <details>. */
+  details > .reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 220ms var(--ease-standard);
+  }
+  details[open] > .reveal {
+    grid-template-rows: 1fr;
+  }
+  .reveal > * {
+    overflow: hidden;
+    min-height: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details > .reveal { transition: none; }
+  }
+}
+
+@layer components {
+  /* Press feedback for buttons and link-buttons.
+     Use this on any element that looks like a button. */
+  .press {
+    transition: opacity 120ms var(--ease-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .press:active:not(:disabled) {
+    opacity: 0.55;
+  }
+
+  /* Press feedback for tappable rows (list cells, etc.).
+     Subtle bg fill + micro-scale on touch. No hover-sticking. */
+  .row-press {
+    -webkit-tap-highlight-color: transparent;
+    transform-origin: left center;
+    transition: background-color 80ms var(--ease-standard),
+                transform 100ms var(--ease-standard);
+  }
+  .row-press:active {
+    background-color: rgb(0 0 0 / 0.06);
+    transform: scale(0.997);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row-press { transition: background-color 80ms var(--ease-standard); }
+    .row-press:active { transform: none; }
+  }
+
+  /* Inside the Hotwire Native shell, disable text selection + long-press
+     callouts so taps feel like native gestures. Inputs still selectable.
+     The explicit `a` rule is required because Safari does not always inherit
+     `-webkit-touch-callout` from ancestors. */
+  [data-native-app] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  [data-native-app] a {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+  }
+  [data-native-app] input,
+  [data-native-app] textarea,
+  [data-native-app] select,
+  [data-native-app] [contenteditable] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Slide+fade in for flash messages. */
+  .flash-in {
+    animation: flash-in 220ms var(--ease-decelerate) both;
+  }
+  @keyframes flash-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flash-in { animation: none; }
   }
 }

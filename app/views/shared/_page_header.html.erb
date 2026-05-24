@@ -1,9 +1,9 @@
-<header class="native-hidden mb-8<%= " flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4" if local_assigns[:action] %>">
-  <div>
-    <p class="text-xs tracking-wide text-neutral-500 uppercase"><%= yield %></p>
-    <h1 class="mt-2 flex items-center gap-2 text-lg text-neutral-900">
-      <span class="-translate-y-px text-emerald-700">❯</span>
-      <span><%= title %></span>
+<header class="native-hidden px-4 pt-7 pb-5 sm:px-6 lg:pt-10<%= " flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4" if local_assigns[:action] %>">
+  <div class="min-w-0">
+    <p class="text-eyebrow tracking-eyebrow text-neutral-500 uppercase"><%= yield %></p>
+    <h1 class="mt-1 flex items-baseline gap-2 text-3xl text-neutral-900 lowercase sm:text-2xl">
+      <span class="text-emerald-700">❯</span>
+      <span class="truncate"><%= title %></span>
     </h1>
   </div>
   <%= action if local_assigns[:action] %>
