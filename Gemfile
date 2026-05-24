@@ -66,7 +66,7 @@ gem "tailwindcss-rails", "~> 4.4"
 
 gem "postmark-rails", "~> 0.22.1"
 
-gem "ruby_native"
+gem "ruby_native", path: "../../ruby-native/gem"
 
 gem "action_push_native"
 
