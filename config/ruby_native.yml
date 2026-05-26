@@ -21,5 +21,9 @@ tabs:
       ios: phone
       android: smartphone
 
+ios:
+  bundle_id: com.pingrb.rubynative
+  team_id: 6JS2VP4ATY
+
 ruby_native:
   app_id: app_4ntttyoq
