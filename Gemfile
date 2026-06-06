@@ -70,4 +70,4 @@ gem "ruby_native", "~> 0.9"
 
 gem "action_push_native"
 
-gem "honeybadger", "~> 6.6"
+gem "honeybadger", "~> 6.7"
